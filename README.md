@@ -2,6 +2,8 @@
 
 A small widget that shows one word and its definition on an iPhone home screen and on a Windows desktop. Both read the same list, so they always show the same word.
 
+<img src="docs/widgets.jpg" width="480" alt="The iPhone widget above the Windows widget, both showing the word prosperous and its definition">
+
 - **Weekly or daily:** in weekly mode (the current setting) the word changes on Sunday.
 - **List order:** after the last word, the cycle starts again from the top.
 - **New words** go to the end of the list.
@@ -26,26 +28,26 @@ Otherwise it checks every 30 minutes.
 
 ## Changing words
 
-Ask Claude, for example "add *laconic*", "remove *sedulous*" or "switch to daily".
-Claude makes the change and pushes it live, with no setup needed.
+The list lives in one file, [`words.json`](words.json), and a small script edits it safely:
 
-If you'd rather do it yourself, the change lives in one file, [`words.json`](words.json),
-and there's a helper script for editing it safely:
-
-```
+```bash
 python3 tools/wordctl.py today
 python3 tools/wordctl.py schedule
 python3 tools/wordctl.py add laconic --pos adjective --def "Using very few words."
-python3 tools/wordctl.py remove laconic
 python3 tools/wordctl.py edit laconic --def "New definition."
+python3 tools/wordctl.py remove laconic
 python3 tools/wordctl.py mode weekly
 ```
 
 Changes go live as soon as they're on `main`, because both widgets download from there.
 
+## How it works
+
+Each widget downloads `words.json` and works out the word from the date, so there is no server. The same date math is written in Python, JavaScript and Lua, and `tests/test_cycle.py` checks that all three agree over 900 days of dates.
+
 ## How it was made
 
-Built with Claude (Claude Code). Angelo Barone directs the features and tests it.
+I decide what it does and test it on my own phone and PC. The code is written with Claude Code.
 
 ## License
 
