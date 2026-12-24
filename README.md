@@ -43,7 +43,7 @@ Changes go live as soon as they're on `main`, because both widgets download from
 
 ## How it works
 
-Each widget downloads `words.json` and works out the word from the date, so there is no server. The same date math is written in Python, JavaScript and Lua, and `tests/test_cycle.py` checks that all three agree on every day.
+Each widget downloads `words.json` and works out the word from the date, so there is no server. The same date math is written in Python, JavaScript and Lua, and `tests/test_cycle.py` checks that all three agree over 900 days of dates.
 
 ## How it was made
 
